@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>城市天气洞察</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <div class="bg-frame">
+    <div class="orb orb-a"></div>
+    <div class="orb orb-b"></div>
+  </div>
+
+  <main class="page">
+    <header class="hero">
+      <div class="nav">
+        <div class="brand">天气预报</div>
+        <div class="links">
+          <a href="/">主页</a>
+          <a href="/history">数据可视化</a>
+        </div>
+      </div>
+      <div>
+        <p class="eyebrow">实时天气 · 未来预报</p>
+        <h1>城市天气预报</h1>
+        <p class="lede">输入城市名获取高德实时天气与未来预报，配合可视化与地图定位，清晰呈现天气走势与地理位置。</p>
+      </div>
+    </header>
+
+    <section class="panel">
+      <form id="query-form" class="form">
+        <div class="field">
+          <label for="city">城市名</label>
+          <input id="city" name="city" type="text" placeholder="例如：上海" autocomplete="off" required>
+        </div>
+        <div class="actions">
+          <button type="submit" id="submit-btn">查询</button>
+          <button type="button" id="reset-btn" class="ghost">清空</button>
+        </div>
+      </form>
+      <div id="error" class="notice" hidden></div>
+
+      <div class="summary">
+        <div class="card">
+          <p class="label">城市</p>
+          <h3 id="city-name">-</h3>
+          <p class="meta">报告时间：<span id="report-time">-</span></p>
+          <p class="meta">缓存命中：<span id="cached-flag">否</span></p>
+        </div>
+        <div class="card highlight">
+          <p class="label">当前天气</p>
+          <h2 id="current-temp">-- °C</h2>
+          <p class="meta" id="current-weather">-</p>
+          <p class="meta" id="current-humidity">-</p>
+          <p class="meta" id="current-wind">-</p>
+        </div>
+        <div class="card">
+          <p class="label">预测摘要</p>
+          <ul id="forecast-list" class="forecast-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel charts">
+      <div class="chart-header">
+        <div>
+          <p class="label">趋势对比</p>
+          <h3>白天 / 夜间温度曲线</h3>
+        </div>
+        <span class="pill">线型图</span>
+      </div>
+      <canvas id="temp-chart" height="220"></canvas>
+    </section>
+
+    <section class="panel" id="map-panel">
+      <div class="chart-header">
+        <div>
+          <p class="label">地图定位</p>
+          <h3>定位到查询城市</h3>
+        </div>
+        <span class="pill">地图</span>
+      </div>
+      <div class="map-wrap">
+        <img id="city-map" alt="静态地图">
+      </div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

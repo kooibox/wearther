@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>历史缓存 - 天气洞察</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <div class="bg-frame">
+    <div class="orb orb-a"></div>
+    <div class="orb orb-b"></div>
+  </div>
+
+  <main class="page">
+    <header class="hero">
+      <div class="nav">
+        <div class="brand">天气洞察</div>
+        <div class="links">
+          <a href="/">主页</a>
+          <a href="/history" class="active">历史缓存</a>
+        </div>
+      </div>
+      <div>
+        <p class="eyebrow">最近查询 · 最多 5 个城市</p>
+        <h1>缓存城市预览</h1>
+        <p class="lede">展示最近查询的城市天气（最多 5 个），含摘要列表与聚合温差折线图。支持城市 + 日期 查询历史记录。</p>
+      </div>
+    </header>
+
+    <section class="panel">
+      <div class="chart-header">
+        <div>
+          <p class="label">聚合视图</p>
+          <h3>各城市首日白天 / 夜间温度折线</h3>
+        </div>
+        <span class="pill">折线图</span>
+      </div>
+      <canvas id="history-chart" height="240"></canvas>
+    </section>
+
+    <section class="panel">
+      <p class="label">缓存列表</p>
+      <div id="history-list" class="history-grid"></div>
+      <div id="history-empty" class="notice" hidden>暂无缓存，先去主页搜索一个城市吧。</div>
+    </section>
+
+    <section class="panel">
+      <div class="chart-header">
+        <div>
+          <p class="label">历史查询</p>
+          <h3>按城市 + 日期查询数据库记录</h3>
+        </div>
+      </div>
+      <form id="history-query-form" class="form">
+        <div class="field">
+          <label for="q-city">城市</label>
+          <input id="q-city" type="text" placeholder="例如：上海" required>
+        </div>
+        <div class="field">
+          <label for="q-date">日期 (YYYY-MM-DD)</label>
+          <input id="q-date" type="date" required>
+        </div>
+        <div class="actions">
+          <button type="submit" id="history-submit">查询记录</button>
+        </div>
+      </form>
+      <div id="history-error" class="notice" hidden></div>
+      <div id="history-results" class="history-grid"></div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='history.js') }}"></script>
+</body>
+</html>
